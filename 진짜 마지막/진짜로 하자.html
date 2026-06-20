@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>우리 가족 홈페이지</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;700&display=swap');
+
+  :root {
+    --bg: #FDFAF6;
+    --card: #FFFFFF;
+    --text: #2C2C2C;
+    --muted: #888;
+    --accent: #C8956C;
+    --accent2: #7BAE8E;
+    --border: #EDE8E0;
+    --shadow: 0 4px 24px rgba(0,0,0,0.07);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── 로그인 오버레이 ── */
+  #login-overlay {
+    position: fixed; inset: 0;
+    background: linear-gradient(135deg, #2C1810 0%, #5C3D2E 50%, #8B6F5C 100%);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.6s ease;
+  }
+  #login-overlay.hide {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .login-box {
+    background: rgba(255,255,255,0.97);
+    border-radius: 24px;
+    padding: 52px 44px;
+    text-align: center;
+    max-width: 380px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .login-emoji { font-size: 56px; margin-bottom: 16px; }
+  .login-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #2C1810;
+    margin-bottom: 6px;
+  }
+  .login-sub { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+  .login-input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-size: 18px;
+    font-family: 'Noto Sans KR', sans-serif;
+    text-align: center;
+    letter-spacing: 6px;
+    outline: none;
+    transition: border 0.2s;
+    margin-bottom: 16px;
+  }
+  .login-input:focus { border-color: var(--accent); }
+  .login-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Noto Sans KR', sans-serif;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .login-btn:hover { background: #B07A52; }
+  .login-btn:active { transform: scale(0.98); }
+  .login-error {
+    color: #E05252;
+    font-size: 13px;
+    margin-top: 10px;
+    min-height: 18px;
+  }
+  .login-hint { color: #bbb; font-size: 12px; margin-top: 20px; }
+
+  /* ── 메인 레이아웃 ── */
+  nav {
+    position: sticky; top: 0;
+    background: rgba(253,250,246,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 100;
+  }
+  .nav-logo {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 18px; font-weight: 700;
+    color: #2C1810;
+  }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-logout {
+    background: none; border: 1px solid var(--border);
+    padding: 6px 14px; border-radius: 20px;
+    font-size: 13px; color: var(--muted);
+    cursor: pointer; font-family: inherit;
+    transition: all 0.2s;
+  }
+  .nav-logout:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── 히어로 ── */
+  .hero {
+    text-align: center;
+    padding: 80px 24px 60px;
+    background: linear-gradient(180deg, #F5EDE3 0%, var(--bg) 100%);
+  }
+  .hero-emoji { font-size: 64px; margin-bottom: 20px; }
+  .hero h1 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 700;
+    color: #2C1810;
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+  .hero p { color: var(--muted); font-size: 16px; }
+
+  /* ── 섹션 ── */
+  section { padding: 60px 24px; max-width: 1100px; margin: 0 auto; }
+  .section-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 24px; font-weight: 700;
+    color: #2C1810;
+    margin-bottom: 8px;
+  }
+  .section-sub { color: var(--muted); font-size: 14px; margin-bottom: 36px; }
+  .divider {
+    width: 40px; height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+    margin: 12px 0 32px;
+  }
+
+  /* ── 가족 카드 그리드 ── */
+  .members-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 20px;
+  }
+  .member-card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 28px 16px 24px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+    border: 2px solid transparent;
+  }
+  .member-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 36px rgba(0,0,0,0.12);
+    border-color: var(--accent);
+  }
+  .member-emoji { font-size: 44px; margin-bottom: 12px; }
+  .member-name { font-weight: 700; font-size: 16px; margin-bottom: 4px; }
+  .member-role { color: var(--muted); font-size: 12px; }
+
+  /* ── 사진첩 ── */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .gallery-item {
+    background: var(--card);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    aspect-ratio: 1;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    border: 2px solid var(--border);
+  }
+  .gallery-item:hover { transform: scale(1.02); }
+  .gallery-item .g-emoji { font-size: 40px; }
+  .gallery-item .g-title { font-size: 13px; font-weight: 600; }
+  .gallery-item .g-date { font-size: 11px; color: var(--muted); }
+
+  /* ── 일기 ── */
+  .diary-list { display: flex; flex-direction: column; gap: 20px; }
+  .diary-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 24px 28px;
+    box-shadow: var(--shadow);
+    display: flex; gap: 20px;
+    border-left: 4px solid var(--accent2);
+  }
+  .diary-date { text-align: center; min-width: 44px; }
+  .diary-date .day { font-size: 28px; font-weight: 700; color: var(--accent); line-height: 1; }
+  .diary-date .month { font-size: 12px; color: var(--muted); }
+  .diary-title { font-weight: 700; font-size: 16px; margin-bottom: 6px; }
+  .diary-body { font-size: 14px; color: #555; line-height: 1.7; }
+  .diary-tags { margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .diary-tag {
+    background: #F0F7F3;
+    color: var(--accent2);
+    font-size: 11px;
+    padding: 2px 10px;
+    border-radius: 20px;
+  }
+
+  /* ── 개인 프로필 모달 ── */
+  #profile-modal {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  #profile-modal.open { display: flex; }
+  .profile-box {
+    background: var(--bg);
+    border-radius: 28px;
+    max-width: 520px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.25);
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .profile-header {
+    background: linear-gradient(135deg, #5C3D2E, #8B6F5C);
+    padding: 36px 28px 28px;
+    border-radius: 28px 28px 0 0;
+    text-align: center;
+    color: white;
+    position: relative;
+  }
+  .profile-close {
+    position: absolute; top: 16px; right: 18px;
+    background: rgba(255,255,255,0.2);
+    border: none; color: white;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .profile-close:hover { background: rgba(255,255,255,0.35); }
+  .profile-big-emoji { font-size: 64px; margin-bottom: 10px; }
+  .profile-name { font-family: 'Noto Serif KR', serif; font-size: 24px; font-weight: 700; }
+  .profile-role { font-size: 13px; opacity: 0.8; margin-top: 4px; }
+
+  .profile-body { padding: 28px; }
+
+  /* 탭 */
+  .profile-tabs {
+    display: flex; gap: 8px;
+    margin-bottom: 24px;
+    background: var(--border);
+    border-radius: 12px;
+    padding: 4px;
+  }
+  .p-tab {
+    flex: 1; padding: 10px 4px;
+    border: none; background: none;
+    border-radius: 10px;
+    font-size: 12px; font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .p-tab.active {
+    background: white;
+    color: var(--accent);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* 소개 탭 */
+  .intro-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+  .intro-label { font-size: 11px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .intro-text { font-size: 14px; line-height: 1.7; color: #444; }
+  .likes-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .like-chip {
+    background: #FFF3EC;
+    color: var(--accent);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  /* 갤러리 탭 */
+  .mini-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .mini-photo {
+    aspect-ratio: 1;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #F5EDE3, #EDE8E0);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  /* 메시지 탭 */
+  .messages-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+  .message-bubble {
+    background: white;
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border-left: 3px solid var(--accent2);
+  }
+  .msg-from { font-size: 11px; font-weight: 700; color: var(--accent2); margin-bottom: 4px; }
+  .msg-text { font-size: 14px; color: #444; line-height: 1.6; }
+  .msg-date { font-size: 11px; color: #bbb; margin-top: 4px; }
+  .msg-input-area { display: flex; gap: 8px; }
+  .msg-input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border 0.2s;
+  }
+  .msg-input:focus { border-color: var(--accent); }
+  .msg-send {
+    padding: 12px 18px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    transition: background 0.2s;
+  }
+  .msg-send:hover { background: #B07A52; }
+
+  /* 일기 탭 */
+  .diary-mini-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+  .diary-mini {
+    background: white;
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .diary-mini-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+  .diary-mini-body { font-size: 13px; color: #555; line-height: 1.6; }
+  .diary-mini-date { font-size: 11px; color: #bbb; margin-top: 4px; }
+  .diary-add-area { display: flex; flex-direction: column; gap: 8px; }
+  .diary-add-input {
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border 0.2s;
+  }
+  .diary-add-input:focus { border-color: var(--accent); }
+  .diary-add-textarea {
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    resize: none;
+    height: 90px;
+    transition: border 0.2s;
+  }
+  .diary-add-textarea:focus { border-color: var(--accent); }
+  .diary-save-btn {
+    padding: 12px;
+    background: var(--accent2);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    transition: background 0.2s;
+  }
+  .diary-save-btn:hover { background: #5A9A72; }
+
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 14px 16px; }
+    .nav-links { display: none; }
+    section { padding: 40px 16px; }
+    .members-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .member-card { padding: 20px 10px; }
+    .member-emoji { font-size: 34px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 로그인 오버레이 -->
+<div id="login-overlay">
+  <div class="login-box">
+    <div class="login-emoji">🏠</div>
+    <div class="login-title">우리 가족 홈페이지</div>
+    <div class="login-sub">가족만 입장할 수 있어요 💕</div>
+    <input type="password" class="login-input" id="pw-input" placeholder="비밀번호" maxlength="20" />
+    <button class="login-btn" onclick="tryLogin()">입장하기</button>
+    <div class="login-error" id="login-error"></div>
+    <div class="login-hint">힌트: 우리 가족이라면 알고 있어요 😊</div>
+  </div>
+</div>
+
+<!-- 개인 프로필 모달 -->
+<div id="profile-modal">
+  <div class="profile-box">
+    <div class="profile-header">
+      <button class="profile-close" onclick="closeProfile()">✕</button>
+      <div class="profile-big-emoji" id="modal-emoji"></div>
+      <div class="profile-name" id="modal-name"></div>
+      <div class="profile-role" id="modal-role"></div>
+    </div>
+    <div class="profile-body">
+      <div class="profile-tabs">
+        <button class="p-tab active" onclick="switchTab('intro')">👤 소개</button>
+        <button class="p-tab" onclick="switchTab('gallery')">📷 추억</button>
+        <button class="p-tab" onclick="switchTab('message')">💬 메시지</button>
+        <button class="p-tab" onclick="switchTab('diary')">📓 일기</button>
+      </div>
+
+      <!-- 소개 탭 -->
+      <div class="tab-panel active" id="tab-intro">
+        <div class="intro-card">
+          <div class="intro-label">한 마디</div>
+          <div class="intro-text" id="intro-desc"></div>
+        </div>
+        <div class="intro-card">
+          <div class="intro-label">좋아하는 것들</div>
+          <div class="likes-list" id="intro-likes"></div>
+        </div>
+      </div>
+
+      <!-- 갤러리 탭 -->
+      <div class="tab-panel" id="tab-gallery">
+        <div class="mini-gallery" id="modal-gallery"></div>
+        <p style="color:var(--muted);font-size:13px;margin-top:16px;text-align:center;">소중한 추억들이 쌓여가요 📸</p>
+      </div>
+
+      <!-- 메시지 탭 -->
+      <div class="tab-panel" id="tab-message">
+        <div class="messages-list" id="modal-messages"></div>
+        <div class="msg-input-area">
+          <input type="text" class="msg-input" id="msg-input" placeholder="메시지를 남겨요 💌" maxlength="80" />
+          <button class="msg-send" onclick="sendMessage()">보내기</button>
+        </div>
+      </div>
+
+      <!-- 일기 탭 -->
+      <div class="tab-panel" id="tab-diary">
+        <div class="diary-mini-list" id="modal-diary-list"></div>
+        <div class="diary-add-area">
+          <input type="text" class="diary-add-input" id="diary-title-input" placeholder="제목" maxlength="40" />
+          <textarea class="diary-add-textarea" id="diary-body-input" placeholder="오늘 있었던 일을 기록해요..."></textarea>
+          <button class="diary-save-btn" onclick="saveDiary()">기록 남기기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 네비게이션 -->
+<nav>
+  <div class="nav-logo">🏠 우리 가족</div>
+  <div class="nav-links">
+    <a href="#members">가족 소개</a>
+    <a href="#gallery">사진첩</a>
+    <a href="#diary">일상 기록</a>
+  </div>
+  <button class="nav-logout" onclick="logout()">로그아웃</button>
+</nav>
+
+<!-- 히어로 -->
+<div class="hero">
+  <div class="hero-emoji">👨‍👩‍👧‍👦</div>
+  <h1>우리 가족의<br>소중한 순간들</h1>
+  <p>함께하는 모든 날이 행복입니다 ✨</p>
+</div>
+
+<!-- 가족 소개 -->
+<section id="members">
+  <div class="section-title">가족 소개</div>
+  <div class="divider"></div>
+  <p class="section-sub">이름을 눌러 개인 페이지를 확인해보세요 👆</p>
+  <div class="members-grid" id="members-grid"></div>
+</section>
+
+<!-- 사진첩 -->
+<section id="gallery">
+  <div class="section-title">사진첩</div>
+  <div class="divider"></div>
+  <div class="gallery-grid">
+    <div class="gallery-item"><div class="g-emoji">🌸</div><div class="g-title">봄 나들이</div><div class="g-date">2025년 봄</div></div>
+    <div class="gallery-item"><div class="g-emoji">🎂</div><div class="g-title">생일 파티</div><div class="g-date">둘째 생일</div></div>
+    <div class="gallery-item"><div class="g-emoji">🏖️</div><div class="g-title">여름 여행</div><div class="g-date">제주도</div></div>
+    <div class="gallery-item"><div class="g-emoji">🍁</div><div class="g-title">단풍 나들이</div><div class="g-date">2025년 가을</div></div>
+    <div class="gallery-item"><div class="g-emoji">🎄</div><div class="g-title">크리스마스</div><div class="g-date">2024년 12월</div></div>
+    <div class="gallery-item" style="border:2px dashed var(--border);background:none;color:var(--muted);">
+      <div class="g-emoji">📷</div><div class="g-title">사진 추가</div>
+    </div>
+  </div>
+</section>
+
+<!-- 일상 기록 -->
+<section id="diary">
+  <div class="section-title">일상 기록</div>
+  <div class="divider"></div>
+  <div class="diary-list">
+    <div class="diary-card">
+      <div class="diary-date"><div class="day">15</div><div class="month">6월</div></div>
+      <div>
+        <div class="diary-title">🌼 주말 공원 나들이</div>
+        <div class="diary-body">날씨가 너무 좋아서 온 가족이 공원에 다녀왔어요. 아이들이 잔디밭에서 뛰어놀고 우리는 돗자리 펴고 간식 먹었는데 최고였어요!</div>
+        <div class="diary-tags"><span class="diary-tag">#주말</span><span class="diary-tag">#나들이</span><span class="diary-tag">#행복</span></div>
+      </div>
+    </div>
+    <div class="diary-card">
+      <div class="diary-date"><div class="day">08</div><div class="month">6월</div></div>
+      <div>
+        <div class="diary-title">🍳 아빠의 첫 요리 도전</div>
+        <div class="diary-body">오늘 아빠가 처음으로 파스타를 만들었어요. 생각보다 맛있어서 온 가족이 깜짝 놀랐답니다 😂</div>
+        <div class="diary-tags"><span class="diary-tag">#요리</span><span class="diary-tag">#아빠</span><span class="diary-tag">#파스타</span></div>
+      </div>
+    </div>
+    <div class="diary-card">
+      <div class="diary-date"><div class="day">01</div><div class="month">6월</div></div>
+      <div>
+        <div class="diary-title">🎓 첫째 상장 받은 날</div>
+        <div class="diary-body">첫째가 독서왕 상장을 받아왔어요. 열심히 책 읽더니 드디어 결실을 맺었네요. 온 가족이 축하해줬고 저녁엔 외식했어요!</div>
+        <div class="diary-tags"><span class="diary-tag">#첫째</span><span class="diary-tag">#상장</span><span class="diary-tag">#자랑스러워</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>🏠 우리 가족 홈페이지 · 함께라서 행복한 매일매일 💕<br><br>© 2025 우리 가족. All rights reserved.</footer>
+
+<script>
+// ── 가족 개인 비밀번호 ──
+const FAMILY_PASSWORDS = ["1372-1", "1372-2", "1372-3", "1372-4", "1372-5", "1372-6"];
+
+// ── 가족 데이터 ──
+const members = [
+  {
+    id: "dad", emoji: "👨", name: "아빠", role: "유쾌하고 멋진 가장",
+    desc: "언제나 유쾌하고 재밌는 분위기 메이커, 우리 가족 최고의 멋쟁이 😎",
+    likes: ["골프", "드라이브", "고기 구이", "뉴스 보기", "낮잠"],
+    gallery: ["⛳", "🚗", "🍖", "☕", "😴", "🏠"],
+  },
+  {
+    id: "mom", emoji: "👩", name: "엄마", role: "예쁘고 자비로운 어머니",
+    desc: "세상에서 제일 예쁜 우리 엄마, 넘치는 자비심으로 가족을 감싸줘요 💕",
+    likes: ["꽃꽂이", "드라마", "요리", "산책", "쇼핑"],
+    gallery: ["💐", "📺", "🍳", "🌸", "👜", "🫖"],
+  },
+  {
+    id: "son1", emoji: "⛳", name: "큰아들", role: "프로 골프 선수",
+    desc: "필드 위의 승부사, 드라이버 한 방이면 끝! 가족 중 가장 이른 기상 시간 🌅",
+    likes: ["골프", "헬스", "유튜브", "스포츠 중계", "치킨"],
+    gallery: ["⛳", "💪", "📺", "🏆", "🍗", "🌄"],
+  },
+  {
+    id: "daughter", emoji: "🎂", name: "딸", role: "제과제빵사",
+    desc: "달콤한 손맛 장인, 집이 빵집보다 맛있어요 🥐 가족 디저트 담당!",
+    likes: ["베이킹", "카페 탐방", "영화", "독서", "반려동물"],
+    gallery: ["🎂", "🥐", "☕", "🎬", "📚", "🐾"],
+  },
+  {
+    id: "son2", emoji: "🤖", name: "둘째아들", role: "AI 전문가",
+    desc: "미래를 코딩하는 사람, AI도 모르는 걸 알아요 💡 이 홈페이지도 내 작품!",
+    likes: ["코딩", "게임", "SF 영화", "라면", "밤샘 작업"],
+    gallery: ["💻", "🎮", "🚀", "🍜", "🤖", "⚡"],
+  },
+  {
+    id: "son3", emoji: "🧮", name: "막내아들", role: "수학 천재",
+    desc: "숫자와 대화하는 천재, 계산기보다 빠른 두뇌 🔢 가족 중 막내 특권 최다 보유!",
+    likes: ["수학 문제", "체스", "피아노", "만화책", "아이스크림"],
+    gallery: ["🧮", "♟️", "🎹", "📖", "🍦", "⭐"],
+  },
+];
+
+// ── 로컬 스토리지 키 ──
+const STORAGE_KEY = "family_data";
+
+function getStorage() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch { return {}; }
+}
+function setStorage(data) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+// ── 로그인 ──
+function tryLogin() {
+  const val = document.getElementById('pw-input').value;
+  const err = document.getElementById('login-error');
+  if (FAMILY_PASSWORDS.includes(val)) {
+    document.getElementById('login-overlay').classList.add('hide');
+    setTimeout(() => document.getElementById('login-overlay').style.display = 'none', 600);
+  } else {
+    err.textContent = "비밀번호가 틀렸어요 🙈 다시 시도해보세요!";
+    document.getElementById('pw-input').value = '';
+    document.getElementById('pw-input').focus();
+  }
+}
+
+document.getElementById('pw-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') tryLogin();
+});
+
+function logout() {
+  if (confirm("로그아웃 할까요?")) location.reload();
+}
+
+// ── 가족 카드 렌더 ──
+const grid = document.getElementById('members-grid');
+members.forEach(m => {
+  const card = document.createElement('div');
+  card.className = 'member-card';
+  card.innerHTML = `<div class="member-emoji">${m.emoji}</div><div class="member-name">${m.name}</div><div class="member-role">${m.role}</div>`;
+  card.onclick = () => openProfile(m);
+  grid.appendChild(card);
+});
+
+// ── 현재 열린 프로필 ──
+let currentMember = null;
+
+function openProfile(m) {
+  currentMember = m;
+  document.getElementById('modal-emoji').textContent = m.emoji;
+  document.getElementById('modal-name').textContent = m.name;
+  document.getElementById('modal-role').textContent = m.role;
+  document.getElementById('intro-desc').textContent = m.desc;
+
+  // 좋아하는 것들
+  const likesEl = document.getElementById('intro-likes');
+  likesEl.innerHTML = m.likes.map(l => `<span class="like-chip">${l}</span>`).join('');
+
+  // 갤러리
+  const galEl = document.getElementById('modal-gallery');
+  galEl.innerHTML = m.gallery.map(g => `<div class="mini-photo">${g}</div>`).join('');
+
+  // 메시지 로드
+  renderMessages(m.id);
+
+  // 일기 로드
+  renderDiaries(m.id);
+
+  switchTab('intro');
+  document.getElementById('profile-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeProfile() {
+  document.getElementById('profile-modal').classList.remove('open');
+  document.body.style.overflow = '';
+  currentMember = null;
+}
+
+document.getElementById('profile-modal').addEventListener('click', e => {
+  if (e.target === document.getElementById('profile-modal')) closeProfile();
+});
+
+// ── 탭 전환 ──
+function switchTab(name) {
+  document.querySelectorAll('.p-tab').forEach((t, i) => {
+    const names = ['intro','gallery','message','diary'];
+    t.classList.toggle('active', names[i] === name);
+  });
+  document.querySelectorAll('.tab-panel').forEach(p => {
+    p.classList.toggle('active', p.id === 'tab-' + name);
+  });
+}
+
+// ── 메시지 ──
+function renderMessages(memberId) {
+  const data = getStorage();
+  const msgs = (data[memberId] && data[memberId].messages) || [];
+  const el = document.getElementById('modal-messages');
+  if (msgs.length === 0) {
+    el.innerHTML = '<p style="color:var(--muted);font-size:13px;text-align:center;padding:20px 0;">아직 메시지가 없어요. 첫 메시지를 남겨보세요 💌</p>';
+  } else {
+    el.innerHTML = msgs.map(msg => `
+      <div class="message-bubble">
+        <div class="msg-from">${msg.from}</div>
+        <div class="msg-text">${msg.text}</div>
+        <div class="msg-date">${msg.date}</div>
+      </div>
+    `).join('');
+  }
+}
+
+function sendMessage() {
+  const input = document.getElementById('msg-input');
+  const text = input.value.trim();
+  if (!text || !currentMember) return;
+  const data = getStorage();
+  if (!data[currentMember.id]) data[currentMember.id] = {};
+  if (!data[currentMember.id].messages) data[currentMember.id].messages = [];
+  data[currentMember.id].messages.push({
+    from: "가족",
+    text,
+    date: new Date().toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+  });
+  setStorage(data);
+  input.value = '';
+  renderMessages(currentMember.id);
+}
+
+document.getElementById('msg-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') sendMessage();
+});
+
+// ── 일기 ──
+function renderDiaries(memberId) {
+  const data = getStorage();
+  const diaries = (data[memberId] && data[memberId].diaries) || [];
+  const el = document.getElementById('modal-diary-list');
+  if (diaries.length === 0) {
+    el.innerHTML = '<p style="color:var(--muted);font-size:13px;text-align:center;padding:10px 0 20px">아직 기록이 없어요. 오늘 있었던 일을 남겨보세요 📓</p>';
+  } else {
+    el.innerHTML = [...diaries].reverse().map(d => `
+      <div class="diary-mini">
+        <div class="diary-mini-title">${d.title}</div>
+        <div class="diary-mini-body">${d.body}</div>
+        <div class="diary-mini-date">${d.date}</div>
+      </div>
+    `).join('');
+  }
+}
+
+function saveDiary() {
+  const title = document.getElementById('diary-title-input').value.trim();
+  const body = document.getElementById('diary-body-input').value.trim();
+  if (!title || !body || !currentMember) return;
+  const data = getStorage();
+  if (!data[currentMember.id]) data[currentMember.id] = {};
+  if (!data[currentMember.id].diaries) data[currentMember.id].diaries = [];
+  data[currentMember.id].diaries.push({
+    title, body,
+    date: new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' })
+  });
+  setStorage(data);
+  document.getElementById('diary-title-input').value = '';
+  document.getElementById('diary-body-input').value = '';
+  renderDiaries(currentMember.id);
+}
+</script>
+</body>
+</html>
