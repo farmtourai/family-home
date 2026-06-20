@@ -780,8 +780,32 @@ footer{text-align:center;padding:48px 20px;color:var(--muted);font-size:13px;bor
 
 #main-content{
   margin-left:150px;
+  margin-right:230px;
   flex:1;
   min-height:calc(100vh - 80px);
+}
+
+/* 우측 고정: 생일 & 기념일 */
+#dday-rail{
+  position:fixed;right:0;top:80px;bottom:0;
+  width:230px;z-index:200;
+  background:rgba(253,250,246,0.97);
+  backdrop-filter:blur(12px);
+  border-left:1px solid var(--border);
+  box-shadow:-2px 0 12px rgba(0,0,0,0.05);
+  padding:18px 14px 24px;
+  overflow-y:auto;
+}
+.dday-rail-title{font-size:13px;font-weight:700;color:var(--season-accent);margin-bottom:4px;display:flex;align-items:center;gap:5px;}
+.dday-rail-sub{font-size:10px;color:var(--muted);margin-bottom:14px;}
+.dday-group-label{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin:14px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--border);}
+.dday-empty{font-size:11px;color:var(--muted);padding:8px 0;}
+
+@media(max-width:900px){
+  #dday-rail{position:static;width:auto;top:auto;bottom:auto;height:auto;
+    border-left:none;border-top:1px solid var(--border);box-shadow:none;margin:0 16px 20px;border-radius:14px;}
+  #main-content{margin-right:0;}
+  #app-layout{flex-wrap:wrap;}
 }
 
 /* 섹션 전환 */
@@ -824,23 +848,6 @@ footer{text-align:center;padding:48px 20px;color:var(--muted);font-size:13px;bor
   </div>
 </div>
 
-<!-- D-Day 모달 -->
-<div class="mini-modal" id="dday-modal">
-  <div class="mini-modal-box">
-    <div class="mini-modal-title">🎂 생일 / 기념일 추가</div>
-    <input type="text" id="dday-name-input" placeholder="이름 (예: 아빠 생일)"/>
-    <input type="text" id="dday-emoji-input" placeholder="이모지 (예: 🎂)" maxlength="4"/>
-    <div class="cal-toggle">
-      <label class="solar-label"><input type="radio" name="dday-cal" value="solar" checked/> ☀️ 양력</label>
-      <label><input type="radio" name="dday-cal" value="lunar"/> 🌙 음력</label>
-    </div>
-    <input type="date" id="dday-date-input"/>
-    <div class="mini-modal-btns">
-      <button class="btn-cancel" onclick="closeDdayModal()">취소</button>
-      <button class="btn-ok" onclick="saveDday()">추가</button>
-    </div>
-  </div>
-</div>
 
 <!-- 투표 모달 -->
 <div class="mini-modal" id="poll-modal">
@@ -1058,6 +1065,25 @@ footer{text-align:center;padding:48px 20px;color:var(--muted);font-size:13px;bor
       <div class="admin-notice">일기는 메인 페이지 일기 섹션에서 바로 추가 가능해요</div>
 
       <div class="admin-divider"></div>
+      <div class="admin-section-title">🎉 기념일 관리</div>
+      <div class="admin-notice">🎂 가족 생일은 "가족 구성원 편집"의 생일과 자동 연동돼요. 여기서는 기념일만 추가합니다.</div>
+      <div id="ac-anni-list" style="margin-bottom:12px;"></div>
+      <div class="admin-row">
+        <div class="admin-field" style="flex:0 0 70px;"><label>이모지</label><input id="ac-anni-emoji" placeholder="🎉" maxlength="4"/></div>
+        <div class="admin-field"><label>기념일 이름</label><input id="ac-anni-name" placeholder="예: 결혼기념일"/></div>
+      </div>
+      <div class="admin-row">
+        <div class="admin-field"><label>날짜</label><input type="date" id="ac-anni-date"/></div>
+        <div class="admin-field"><label>양력/음력</label>
+          <div class="cal-toggle" style="margin-bottom:0;">
+            <label class="solar-label"><input type="radio" name="ac-anni-cal" value="solar" checked/> 양력</label>
+            <label><input type="radio" name="ac-anni-cal" value="lunar"/> 음력</label>
+          </div>
+        </div>
+      </div>
+      <button class="admin-btn primary" onclick="addAnniversary()" style="width:100%;margin-bottom:20px;">➕ 기념일 추가</button>
+
+      <div class="admin-divider"></div>
       <div class="admin-section-title">🗳️ 투표 관리</div>
       <div id="ac-poll-info" style="margin-bottom:12px;"></div>
       <button class="admin-btn danger" onclick="resetPoll()">🗑️ 현재 투표 초기화</button>
@@ -1200,11 +1226,6 @@ footer{text-align:center;padding:48px 20px;color:var(--muted);font-size:13px;bor
     <div class="quote-text" id="quote-text">가족은 우리가 태어난 곳이며, 우리의 성장을 지켜보는 곳입니다.</div>
     <div class="quote-author" id="quote-author">— 작자 미상</div>
     <button class="quote-refresh" onclick="newQuote()">🔄 다른 명언 보기</button>
-  </div>
-  <div class="widget">
-    <div class="widget-label">🎂 생일 &amp; 기념일</div>
-    <div class="dday-list" id="dday-list"></div>
-    <button class="dday-add" onclick="openDdayModal()">+ 추가하기</button>
   </div>
   <div class="widget">
     <div class="widget-label">🪣 가족 버킷리스트</div>
@@ -1554,6 +1575,14 @@ footer{text-align:center;padding:48px 20px;color:var(--muted);font-size:13px;bor
 </footer>
 
 </div><!-- /main-content -->
+
+<!-- 우측 고정: 생일 & 기념일 -->
+<aside id="dday-rail">
+  <div class="dday-rail-title">🎂 생일 &amp; 기념일</div>
+  <div class="dday-rail-sub" id="dday-rail-sub">👨‍👩‍👧‍👦 가족 생일은 자동 표시돼요</div>
+  <div class="dday-list" id="dday-list"></div>
+</aside>
+
 </div><!-- /app-layout -->
 
 <script>
@@ -1803,40 +1832,87 @@ function calcDday(item) {
   return diff === 0 ? '🎉 오늘!' : 'D-' + diff;
 }
 
-function renderDdays(){
+// 생일은 가족소개(getMembers)와 연동, 기념일은 관리자에서 추가
+function getBirthdayItems(){
+  return getMembers().filter(m=>m.bday).map(m=>({
+    name: m.name + ' 생일',
+    emoji: m.emoji || '🎂',
+    date: m.bday,
+    calType: m.bdayType || 'solar'
+  }));
+}
+function getAnniversaryItems(){
   const d=getS();
-  const list=d.ddays||[
-    {name:"아빠 생일",emoji:"🎂",date:"1960-03-15",calType:"solar"},
-    {name:"엄마 생일",emoji:"🎂",date:"1963-07-22",calType:"solar"},
+  return d.anniversaries || [
     {name:"가족 여행",emoji:"✈️",date:"2025-08-15",calType:"solar"}
   ];
-  document.getElementById('dday-list').innerHTML=list.map((item,i)=>{
+}
+function renderDdays(){
+  const byUpcoming = (a,b)=>ddayDiff(a)-ddayDiff(b);
+  const bdays = getBirthdayItems().sort(byUpcoming);
+  const annis = getAnniversaryItems().sort(byUpcoming);
+  const rowHtml = item=>{
     const isLunar = item.calType === 'lunar';
     const dateLabel = item.date.slice(5).replace('-','/') + (isLunar ? ' <span class="lunar-badge">음력</span>' : '');
     return `<div class="dday-item">
       <div class="dday-emoji">${item.emoji}</div>
       <div class="dday-info"><div class="dday-name">${item.name}</div><div class="dday-date">${dateLabel}</div></div>
-      <div style="display:flex;align-items:center;gap:8px;"><div class="dday-num">${calcDday(item)}</div><button onclick="deleteDday(${i})" style="background:none;border:none;color:#ddd;cursor:pointer;font-size:14px;" onmouseover="this.style.color='#e05'" onmouseout="this.style.color='#ddd'">✕</button></div>
+      <div class="dday-num">${calcDday(item)}</div>
     </div>`;
-  }).join('');
+  };
+  const el=document.getElementById('dday-list');
+  if(!el) return;
+  el.innerHTML =
+    '<div class="dday-group-label">🎂 가족 생일</div>' +
+    (bdays.length ? bdays.map(rowHtml).join('') : '<div class="dday-empty">가족 생일 정보가 없어요</div>') +
+    '<div class="dday-group-label">🎉 기념일</div>' +
+    (annis.length ? annis.map(rowHtml).join('') : '<div class="dday-empty">관리자에서 기념일을 추가하세요</div>');
+}
+// 정렬용: 다가오는 일수
+function ddayDiff(item){
+  const now=new Date(); now.setHours(0,0,0,0);
+  let target;
+  if(item.calType==='lunar'){
+    const [,mm,dd]=item.date.split('-').map(Number);
+    target=lunarMonthDayToSolar(mm,dd);
+    if(!target) return 9999;
+  } else {
+    target=new Date(new Date().getFullYear()+'-'+item.date.slice(5));
+    if(target<now) target.setFullYear(target.getFullYear()+1);
+  }
+  return Math.round((target-now)/(1000*60*60*24));
 }
 
-function openDdayModal(){
-  document.getElementById('dday-modal').classList.add('open');
-  document.querySelector('input[name="dday-cal"][value="solar"]').checked = true;
+// ── 기념일 관리 (관리자) ──
+function renderAdminAnniversaries(){
+  const el=document.getElementById('ac-anni-list');
+  if(!el) return;
+  const annis=getAnniversaryItems();
+  el.innerHTML = annis.length===0 ? '<p style="color:#aaa;font-size:13px;">기념일이 없어요</p>' :
+    annis.map((a,i)=>{
+      const isLunar=a.calType==='lunar';
+      const dateLabel=a.date.slice(5).replace('-','/')+(isLunar?' (음력)':'');
+      return `<div style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:#f8f8f8;border-radius:8px;margin-bottom:6px;font-size:13px;">
+        <span>${a.emoji} <strong>${a.name}</strong> <span style="color:#aaa;">${dateLabel}</span></span>
+        <button onclick="deleteAnniversary(${i})" style="margin-left:auto;background:none;border:none;color:#e05;cursor:pointer;">삭제</button>
+      </div>`;
+    }).join('');
 }
-function closeDdayModal(){document.getElementById('dday-modal').classList.remove('open');}
-function saveDday(){
-  const name=document.getElementById('dday-name-input').value.trim();
-  const emoji=document.getElementById('dday-emoji-input').value.trim()||'🎂';
-  const date=document.getElementById('dday-date-input').value;
-  const calType=document.querySelector('input[name="dday-cal"]:checked').value;
-  if(!name||!date){alert("이름과 날짜를 입력해주세요!");return;}
-  const d=getS(); if(!d.ddays)d.ddays=[]; d.ddays.push({name,emoji,date,calType}); setS(d);
-  closeDdayModal(); renderDdays(); addLog('D-Day 추가: '+name+(calType==='lunar'?' (음력)':''));
-  document.getElementById('dday-name-input').value=''; document.getElementById('dday-emoji-input').value=''; document.getElementById('dday-date-input').value='';
+function addAnniversary(){
+  const name=document.getElementById('ac-anni-name').value.trim();
+  const emoji=document.getElementById('ac-anni-emoji').value.trim()||'🎉';
+  const date=document.getElementById('ac-anni-date').value;
+  const calType=document.querySelector('input[name="ac-anni-cal"]:checked').value;
+  if(!name||!date){alert("기념일 이름과 날짜를 입력해주세요!");return;}
+  const d=getS(); if(!d.anniversaries)d.anniversaries=getAnniversaryItems(); d.anniversaries.push({name,emoji,date,calType}); setS(d);
+  document.getElementById('ac-anni-name').value=''; document.getElementById('ac-anni-emoji').value=''; document.getElementById('ac-anni-date').value='';
+  renderDdays(); renderAdminAnniversaries(); addLog('기념일 추가: '+name+(calType==='lunar'?' (음력)':''));
 }
-function deleteDday(i){if(!confirm("삭제할까요?"))return; const d=getS(); d.ddays.splice(i,1); setS(d); renderDdays(); addLog('D-Day 삭제');}
+function deleteAnniversary(i){
+  if(!confirm("이 기념일을 삭제할까요?"))return;
+  const d=getS(); const list=getAnniversaryItems(); list.splice(i,1); d.anniversaries=list; setS(d);
+  renderDdays(); renderAdminAnniversaries(); addLog('기념일 삭제');
+}
 
 // ── 버킷리스트 ──
 function renderBuckets(){
@@ -2079,7 +2155,7 @@ function refreshAdminDashboard(){
     {n:(d.mainPhotos||[]).length,l:'사진'},
     {n:(d.mainDiaries||[]).length,l:'일기'},
     {n:(d.buckets||[]).length,l:'버킷리스트'},
-    {n:(d.ddays||[]).length,l:'D-Day'},
+    {n:getBirthdayItems().length+getAnniversaryItems().length,l:'생일·기념일'},
   ].map(x=>`<div class="admin-stat-card"><div class="admin-stat-num">${x.n}</div><div class="admin-stat-label">${x.l}</div></div>`).join('');
 }
 
@@ -2124,8 +2200,9 @@ function saveMemberEdit(){
     bday:document.getElementById('ae-bday').value||saved.bday,
     bdayType,
   };
-  setMembers(members); renderMembersGrid(); cancelMemberEdit();
-  addLog('가족 정보 수정: '+members[selectedMemberIdx].name+(bdayType==='lunar'?' (음력)':''));
+  const editedName=members[selectedMemberIdx].name;
+  setMembers(members); renderMembersGrid(); renderDdays(); cancelMemberEdit();
+  addLog('가족 정보 수정: '+editedName+(bdayType==='lunar'?' (음력)':''));
   alert('저장되었습니다! ✅');
 }
 function cancelMemberEdit(){
@@ -2176,6 +2253,8 @@ function refreshAdminContent(){
         <button onclick="deleteMainDiary(${i});refreshAdminContent();" style="background:none;border:none;color:#e05;cursor:pointer;font-size:13px;">삭제</button>
       </div>`;
     }).join('');
+  // 기념일
+  renderAdminAnniversaries();
   // 투표
   const poll=d.poll;
   document.getElementById('ac-poll-info').innerHTML=poll?`<div style="background:#f8f8f8;padding:10px;border-radius:8px;font-size:13px;"><strong>${poll.question}</strong><br><span style="color:#aaa;font-size:11px;">총 ${poll.votes.reduce((a,b)=>a+b,0)}표</span></div>`:'<p style="color:#aaa;font-size:13px;">현재 투표 없음</p>';
