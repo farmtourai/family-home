@@ -73,75 +73,92 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
 .login-hint{color:rgba(255,255,255,0.45);font-size:12px;margin-top:20px;}
 .login-admin-hint{color:rgba(255,255,255,0.3);font-size:11px;margin-top:8px;}
 
-/* ── 네비 ── */
-nav{
-  position:sticky;top:0;z-index:100;
-  background:rgba(253,250,246,0.88);backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--border);
-  padding:14px 32px;display:flex;align-items:center;justify-content:space-between;
-}
-.nav-logo{font-family:'Noto Serif KR',serif;font-size:18px;font-weight:700;color:#2C1810;display:flex;align-items:center;gap:8px;cursor:pointer;}
-.nav-season-dot{width:8px;height:8px;border-radius:50%;background:var(--season-accent);display:inline-block;}
-.nav-links{display:flex;gap:24px;}
-.nav-links a{text-decoration:none;color:var(--muted);font-size:13px;font-weight:500;transition:color 0.2s;}
-.nav-links a:hover{color:var(--season-accent);}
-.nav-right{display:flex;align-items:center;gap:10px;}
-.season-toggle{display:flex;gap:4px;}
-.s-btn{width:28px;height:28px;border:none;border-radius:50%;font-size:14px;cursor:pointer;transition:transform 0.2s,opacity 0.2s;opacity:0.5;background:none;}
-.s-btn:hover,.s-btn.active{opacity:1;transform:scale(1.2);}
-.nav-logout{background:none;border:1px solid var(--border);padding:6px 14px;border-radius:20px;font-size:12px;color:var(--muted);cursor:pointer;font-family:inherit;transition:all 0.2s;}
-.nav-logout:hover{border-color:var(--season-accent);color:var(--season-accent);}
-.admin-badge{display:none;background:linear-gradient(135deg,#ff6b35,#f7931e);color:white;padding:5px 12px;border-radius:14px;font-size:11px;font-weight:700;cursor:pointer;border:none;font-family:inherit;transition:all 0.2s;animation:glow 2s ease-in-out infinite alternate;}
+/* ── 네비 (숨김) ── */
+nav{display:none;}
+.nav-logo,.nav-links,.nav-right,.season-toggle{display:none;}
+.s-btn{display:none;}
+.nav-logout{background:none;border:1px solid rgba(255,255,255,0.4);padding:5px 14px;border-radius:20px;font-size:12px;color:rgba(255,255,255,0.85);cursor:pointer;font-family:inherit;transition:all 0.2s;}
+.nav-logout:hover{border-color:white;color:white;}
+.admin-badge{display:none;background:rgba(255,255,255,0.2);color:white;padding:5px 12px;border-radius:14px;font-size:11px;font-weight:700;cursor:pointer;border:1px solid rgba(255,255,255,0.4);font-family:inherit;transition:all 0.2s;backdrop-filter:blur(4px);}
+.admin-badge.show{display:inline-flex;align-items:center;gap:4px;}
+.admin-badge:hover{background:rgba(255,255,255,0.3);}
 @keyframes glow{from{box-shadow:0 0 6px rgba(255,107,53,0.4)}to{box-shadow:0 0 16px rgba(255,107,53,0.7)}}
-.admin-badge.show{display:inline-block;}
-.admin-badge:hover{transform:translateY(-2px);}
 
-/* ── 히어로 (Aurora Nebula 2026) ── */
+/* ── 히어로 헤더 ── */
+.hero-topbar{
+  position:absolute;top:12px;right:16px;
+  display:flex;align-items:center;gap:8px;z-index:10;
+}
+
+/* ── 히어로 (전체 너비 헤더) ── */
 .hero{
-  position:relative;text-align:center;padding:140px 24px 100px;
+  position:sticky;top:0;z-index:250;
+  width:100%;
+  height:80px;
+  padding:0 24px;
   overflow:hidden;
   background:radial-gradient(ellipse at 50% 60%,#0d0130 0%,#020015 60%,#000008 100%);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
 }
 #hero-canvas{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;}
-.hero-inner{position:relative;z-index:1;}
-.hero-season-label{font-size:12px;letter-spacing:4px;color:rgba(255,255,255,0.55);font-weight:600;text-transform:uppercase;margin-bottom:18px;}
-.hero h1{font-family:'Noto Serif KR',serif;font-size:clamp(32px,6vw,60px);font-weight:700;color:#ffffff;margin-bottom:16px;line-height:1.2;text-shadow:0 0 40px rgba(180,100,255,0.4);}
-.hero h1 span{background:linear-gradient(90deg,#ff80cc,#c77dff,#80b3ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-.hero-sub{color:rgba(255,255,255,0.65);font-size:16px;margin-bottom:48px;}
-.hero-stats{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;}
-.hero-stat{text-align:center;}
-.hero-stat-num{font-family:'Noto Serif KR',serif;font-size:34px;font-weight:700;color:#ffffff;line-height:1;text-shadow:0 0 20px rgba(180,100,255,0.6);}
-.hero-stat-label{font-size:12px;color:rgba(255,255,255,0.5);margin-top:4px;}
+.hero-inner{position:relative;z-index:1;text-align:center;}
+.hero-season-label{display:none;}
+.hero-line{line-height:1.2;}
+.hero-title-line{font-family:'Noto Serif KR',serif;font-size:clamp(16px,2.2vw,26px);font-weight:700;color:#ffffff;text-shadow:0 0 30px rgba(180,100,255,0.4);}
+.hero-span-line{font-family:'Noto Serif KR',serif;font-size:clamp(16px,2.2vw,26px);font-weight:700;background:linear-gradient(90deg,#ff80cc,#c77dff,#80b3ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{color:rgba(255,255,255,0.6);font-size:12px;margin-top:4px;}
+.hero-stats{display:none;}
+.hero-stat{display:none;}
+.hero-stat-num{display:none;}
+.hero-stat-label{display:none;}
 
-/* ── 위젯 ── */
-.widgets{max-width:1100px;margin:0 auto;padding:40px 24px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;position:relative;z-index:1;}
-.widget{background:var(--card);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);border:1px solid var(--border);transition:transform 0.2s;}
-.widget:hover{transform:translateY(-3px);}
-.widget-label{font-size:11px;font-weight:700;color:var(--season-accent);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:14px;display:flex;align-items:center;gap:6px;}
+/* ── 위젯 (리디자인) ── */
+.widgets{
+  max-width:1080px;margin:0 auto;padding:24px 20px 8px;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:16px;position:relative;z-index:1;align-items:start;
+}
+.widget{
+  position:relative;background:var(--card);border-radius:18px;padding:18px 18px 16px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.05);border:1px solid var(--border);
+  transition:transform 0.22s,box-shadow 0.22s;overflow:hidden;
+}
+.widget::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--season-accent),var(--season-accent2,var(--season-hero1)));
+  opacity:0.9;
+}
+.widget:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(0,0,0,0.1);}
+.widget-label{
+  font-size:11px;font-weight:700;color:var(--season-accent);
+  text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;
+  display:flex;align-items:center;gap:5px;
+}
 
-.weather-main{display:flex;align-items:center;gap:16px;}
-.weather-emoji{font-size:48px;}
-.weather-temp{font-family:'Noto Serif KR',serif;font-size:36px;font-weight:700;color:#2C2C2C;}
-.weather-desc{font-size:13px;color:var(--muted);margin-top:2px;}
-.weather-city{font-size:12px;color:var(--muted);}
-.weather-extra{display:flex;gap:16px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);}
-.weather-ex-item{font-size:12px;color:var(--muted);}
-.weather-ex-item strong{color:var(--text);display:block;font-size:14px;}
+.weather-main{display:flex;align-items:center;gap:12px;}
+.weather-emoji{font-size:38px;}
+.weather-temp{font-family:'Noto Serif KR',serif;font-size:28px;font-weight:700;color:#2C2C2C;}
+.weather-desc{font-size:12px;color:var(--muted);margin-top:2px;}
+.weather-city{font-size:11px;color:var(--muted);}
+.weather-extra{display:flex;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);}
+.weather-ex-item{font-size:11px;color:var(--muted);}
+.weather-ex-item strong{color:var(--text);display:block;font-size:13px;}
 
-.quote-text{font-family:'Noto Serif KR',serif;font-size:16px;line-height:1.8;color:#333;margin-bottom:10px;position:relative;padding-left:16px;}
-.quote-text::before{content:'"';position:absolute;left:0;top:-4px;font-size:32px;color:var(--season-accent);opacity:0.3;font-family:serif;line-height:1;}
-.quote-author{font-size:12px;color:var(--muted);text-align:right;}
-.quote-refresh{margin-top:12px;background:none;border:1px solid var(--border);padding:6px 12px;border-radius:10px;font-size:12px;color:var(--muted);cursor:pointer;font-family:inherit;transition:all 0.2s;}
+.quote-text{font-family:'Noto Serif KR',serif;font-size:13px;line-height:1.7;color:#333;margin-bottom:8px;position:relative;padding-left:14px;}
+.quote-text::before{content:'"';position:absolute;left:0;top:-3px;font-size:26px;color:var(--season-accent);opacity:0.3;font-family:serif;line-height:1;}
+.quote-author{font-size:11px;color:var(--muted);text-align:right;}
+.quote-refresh{margin-top:10px;background:none;border:1px solid var(--border);padding:6px 12px;border-radius:9px;font-size:11px;color:var(--muted);cursor:pointer;font-family:inherit;transition:all 0.2s;}
 .quote-refresh:hover{border-color:var(--season-accent);color:var(--season-accent);}
 
-.dday-list{display:flex;flex-direction:column;gap:12px;}
-.dday-item{display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg);border-radius:12px;}
-.dday-emoji{font-size:24px;}
+.dday-list{display:flex;flex-direction:column;gap:8px;}
+.dday-item{display:flex;align-items:center;gap:10px;padding:9px 11px;background:var(--bg);border-radius:11px;}
+.dday-emoji{font-size:22px;}
 .dday-info{flex:1;}
 .dday-name{font-size:13px;font-weight:600;}
 .dday-date{font-size:11px;color:var(--muted);}
-.dday-num{font-family:'Noto Serif KR',serif;font-size:20px;font-weight:700;color:var(--season-accent);white-space:nowrap;}
-.dday-add{margin-top:10px;background:none;border:1px dashed var(--border);width:100%;padding:8px;border-radius:10px;font-size:12px;color:var(--muted);cursor:pointer;font-family:inherit;transition:all 0.2s;}
+.dday-num{font-family:'Noto Serif KR',serif;font-size:18px;font-weight:700;color:var(--season-accent);white-space:nowrap;}
+.dday-add{margin-top:8px;background:none;border:1px dashed var(--border);width:100%;padding:7px;border-radius:9px;font-size:12px;color:var(--muted);cursor:pointer;font-family:inherit;transition:all 0.2s;}
 .dday-add:hover{border-color:var(--season-accent);color:var(--season-accent);}
 
 .bucket-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;max-height:200px;overflow-y:auto;}
@@ -349,7 +366,12 @@ section{padding:60px 24px;max-width:1100px;margin:0 auto;position:relative;z-ind
 .admin-member-edit{background:white;border-radius:14px;padding:18px;border:1.5px solid #e0e0ff;margin-bottom:14px;}
 .admin-member-edit-title{font-size:13px;font-weight:700;color:#667eea;margin-bottom:14px;}
 .admin-row{display:flex;gap:10px;}
-.admin-row .admin-field{flex:1;}
+.admin-row .admin-field{flex:1;min-width:0;}
+.hero-edit-block{background:#f7f8ff;border:1px solid #e6e8fb;border-radius:12px;padding:12px 14px;margin-bottom:12px;}
+.hero-edit-head{font-size:12px;font-weight:700;color:#667eea;margin-bottom:8px;}
+.hero-edit-block input[type=text],.hero-edit-block>input{width:100%;padding:8px 11px;border:1.5px solid #e8e8e8;border-radius:9px;font-size:13px;font-family:inherit;background:#fff;outline:none;margin-bottom:8px;}
+.hero-color{height:34px;padding:2px 3px;width:100%;border:1.5px solid #e8e8e8;border-radius:8px;background:#fff;cursor:pointer;}
+.hero-edit-block input[type=range]{width:100%;}
 .admin-notice{background:#fff8e1;border-left:3px solid #ffc107;padding:10px 14px;border-radius:8px;font-size:12px;color:#856404;margin-bottom:14px;}
 .admin-divider{height:1px;background:#f0f0f0;margin:16px 0;}
 .admin-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
@@ -718,6 +740,66 @@ footer{text-align:center;padding:48px 20px;color:var(--muted);font-size:13px;bor
   .hero{padding:80px 20px 60px;}
   #admin-panel{width:100%;right:-100%;}
 }
+
+/* ─────── 왼쪽 사이드바 ─────── */
+#app-layout{display:flex;min-height:calc(100vh - 80px);}
+
+#left-sidebar{
+  position:fixed;left:0;top:80px;bottom:0;
+  width:150px;z-index:200;
+  background:rgba(253,250,246,0.97);
+  backdrop-filter:blur(12px);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;align-items:stretch;
+  padding:10px 0 24px;
+  gap:2px;
+  box-shadow:2px 0 12px rgba(0,0,0,0.05);
+  overflow-y:auto;
+}
+
+.sidebar-logo{display:none;}
+.sidebar-divider{display:none;}
+
+.sidebar-item{
+  width:100%;display:flex;align-items:center;gap:10px;
+  padding:9px 0 9px 16px;
+  cursor:pointer;border:none;background:none;font-family:inherit;
+  border-left:3px solid transparent;
+  transition:all 0.18s;color:var(--muted);
+  white-space:nowrap;
+}
+.sidebar-item:hover{color:var(--season-accent);background:var(--season-bg1);}
+.sidebar-item.active{
+  color:var(--season-accent);
+  border-left-color:var(--season-accent);
+  background:var(--season-bg1);
+  font-weight:700;
+}
+.sidebar-item-icon{font-size:17px;flex-shrink:0;width:24px;text-align:center;}
+.sidebar-item-label{font-size:12px;font-weight:600;}
+
+#main-content{
+  margin-left:150px;
+  flex:1;
+  min-height:calc(100vh - 80px);
+}
+
+/* 섹션 전환 */
+.page-section{display:none !important;}
+.page-section.active{display:block !important;animation:fadeSlideIn 0.3s ease;}
+@keyframes fadeSlideIn{
+  from{opacity:0;transform:translateX(18px);}
+  to{opacity:1;transform:translateX(0);}
+}
+
+@media(max-width:640px){
+  .hero{height:64px;}
+  #left-sidebar{top:64px;width:46px;}
+  .sidebar-item-label{display:none;}
+  #main-content{margin-left:46px;}
+  .sidebar-item{padding:10px 0 10px 12px;}
+  #app-layout{min-height:calc(100vh - 64px);}
+}
 </style>
 </head>
 <body class="spring">
@@ -739,8 +821,6 @@ footer{text-align:center;padding:48px 20px;color:var(--muted);font-size:13px;bor
     <input type="password" class="login-input" id="pw-input" placeholder="비밀번호를 입력하세요" maxlength="20"/>
     <button class="login-btn" onclick="tryLogin()">입장하기</button>
     <div class="login-error" id="login-error"></div>
-    <div class="login-hint">힌트: 1372-번호 😊</div>
-    <div class="login-admin-hint">관리자: admin코드로 입장 🔧</div>
   </div>
 </div>
 
@@ -884,10 +964,93 @@ footer{text-align:center;padding:48px 20px;color:var(--muted);font-size:13px;bor
     <!-- 콘텐츠 관리 -->
     <div class="a-panel" id="ap-content">
       <div class="admin-section-title">🏠 히어로 섹션 편집</div>
-      <div class="admin-field"><label>메인 제목</label><input id="ac-hero-title" placeholder="빌레쿨라하우스의"/></div>
-      <div class="admin-field"><label>강조 텍스트 (오렌지색)</label><input id="ac-hero-span" placeholder="소중한 순간들"/></div>
-      <div class="admin-field"><label>부제목</label><input id="ac-hero-sub" placeholder="함께하는 모든 날이 행복입니다 ✨"/></div>
-      <button class="admin-btn primary" onclick="saveHeroContent()" style="margin-bottom:20px;">💾 히어로 저장</button>
+
+      <!-- 📝 메인 제목 -->
+      <div class="hero-edit-block">
+        <div class="hero-edit-head">📝 메인 제목</div>
+        <input id="ac-hero-title" placeholder="빌레쿨라하우스의"/>
+        <div class="admin-row">
+          <div class="admin-field"><label>글꼴</label>
+            <select id="ac-title-font">
+              <option value="'Noto Serif KR',serif">노토 세리프</option>
+              <option value="'Noto Sans KR',sans-serif">노토 산스</option>
+              <option value="Georgia,serif">Georgia</option>
+              <option value="'Courier New',monospace">Courier</option>
+            </select>
+          </div>
+          <div class="admin-field"><label>크기</label><input type="number" id="ac-title-size" placeholder="26" min="12" max="80"/></div>
+          <div class="admin-field"><label>색상</label><input type="color" id="ac-title-color" value="#ffffff" class="hero-color"/></div>
+        </div>
+        <div class="admin-row">
+          <div class="admin-field"><label>좌우 X</label><input type="range" id="ac-title-x" min="-300" max="300" value="0"/></div>
+          <div class="admin-field"><label>상하 Y</label><input type="range" id="ac-title-y" min="-100" max="100" value="0"/></div>
+        </div>
+      </div>
+
+      <!-- ✨ 강조 텍스트 -->
+      <div class="hero-edit-block">
+        <div class="hero-edit-head">✨ 강조 텍스트</div>
+        <input id="ac-hero-span" placeholder="소중한 순간들"/>
+        <div class="admin-row">
+          <div class="admin-field"><label>글꼴</label>
+            <select id="ac-span-font">
+              <option value="'Noto Serif KR',serif">노토 세리프</option>
+              <option value="'Noto Sans KR',sans-serif">노토 산스</option>
+              <option value="Georgia,serif">Georgia</option>
+              <option value="'Courier New',monospace">Courier</option>
+            </select>
+          </div>
+          <div class="admin-field"><label>크기</label><input type="number" id="ac-span-size" placeholder="26" min="12" max="80"/></div>
+        </div>
+        <div class="admin-row">
+          <div class="admin-field"><label>색상1</label><input type="color" id="ac-span-color1" value="#ff80cc" class="hero-color"/></div>
+          <div class="admin-field"><label>색상2</label><input type="color" id="ac-span-color2" value="#80b3ff" class="hero-color"/></div>
+        </div>
+        <div class="admin-row">
+          <div class="admin-field"><label>좌우 X</label><input type="range" id="ac-span-x" min="-300" max="300" value="0"/></div>
+          <div class="admin-field"><label>상하 Y</label><input type="range" id="ac-span-y" min="-100" max="100" value="0"/></div>
+        </div>
+      </div>
+
+      <!-- 💬 부제목 -->
+      <div class="hero-edit-block">
+        <div class="hero-edit-head">💬 부제목</div>
+        <input id="ac-hero-sub" placeholder="함께하는 모든 날이 행복입니다 ✨"/>
+        <div class="admin-row">
+          <div class="admin-field"><label>글꼴</label>
+            <select id="ac-sub-font">
+              <option value="'Noto Sans KR',sans-serif">노토 산스</option>
+              <option value="'Noto Serif KR',serif">노토 세리프</option>
+              <option value="Georgia,serif">Georgia</option>
+              <option value="'Courier New',monospace">Courier</option>
+            </select>
+          </div>
+          <div class="admin-field"><label>크기</label><input type="number" id="ac-sub-size" placeholder="12" min="8" max="40"/></div>
+          <div class="admin-field"><label>색상</label><input type="color" id="ac-sub-color" value="#cccccc" class="hero-color"/></div>
+        </div>
+        <div class="admin-row">
+          <div class="admin-field"><label>좌우 X</label><input type="range" id="ac-sub-x" min="-300" max="300" value="0"/></div>
+          <div class="admin-field"><label>상하 Y</label><input type="range" id="ac-sub-y" min="-100" max="100" value="0"/></div>
+        </div>
+      </div>
+
+      <!-- 공통: 정렬 + 높이 -->
+      <div class="admin-field"><label>🧭 전체 정렬</label>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="admin-btn secondary" id="ac-align-left" onclick="setHeroAlign('left')" style="flex:1;">⬅ 왼쪽</button>
+          <button type="button" class="admin-btn secondary" id="ac-align-center" onclick="setHeroAlign('center')" style="flex:1;">⬛ 가운데</button>
+          <button type="button" class="admin-btn secondary" id="ac-align-right" onclick="setHeroAlign('right')" style="flex:1;">➡ 오른쪽</button>
+        </div>
+      </div>
+      <div class="admin-field"><label>📐 히어로 높이(px)</label>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <input type="range" id="ac-hero-height" min="60" max="320" value="80" style="flex:1;" oninput="document.getElementById('ac-hero-height-val').textContent=this.value+'px'"/>
+          <span id="ac-hero-height-val" style="min-width:44px;font-size:13px;color:#667eea;font-weight:700;">80px</span>
+        </div>
+      </div>
+
+      <button class="admin-btn primary" onclick="saveHeroContent()" style="margin-bottom:8px;width:100%;">💾 히어로 저장</button>
+      <button class="admin-btn secondary" onclick="resetHero()" style="margin-bottom:20px;width:100%;">↺ 기본값으로 초기화</button>
 
       <div class="admin-divider"></div>
       <div class="admin-section-title">📓 일기 관리</div>
@@ -910,6 +1073,15 @@ footer{text-align:center;padding:48px 20px;color:var(--muted);font-size:13px;bor
       <div class="admin-field"><label>사이트 이름</label><input id="as-sitename" value="빌레쿨라하우스"/></div>
       <div class="admin-field"><label>가족 슬로건</label><input id="as-slogan" value="함께라서 행복한 매일매일 💕"/></div>
       <div class="admin-field"><label>가족 구성원 수</label><input type="number" id="as-count" value="6" min="1" max="20"/></div>
+      <div class="admin-field">
+        <label>🌸 계절 테마</label>
+        <div style="display:flex;gap:8px;margin-top:4px;">
+          <button class="admin-btn secondary" onclick="setSeason('spring')" style="flex:1;font-size:16px;" title="봄">🌸</button>
+          <button class="admin-btn secondary" onclick="setSeason('summer')" style="flex:1;font-size:16px;" title="여름">🌊</button>
+          <button class="admin-btn secondary" onclick="setSeason('autumn')" style="flex:1;font-size:16px;" title="가을">🍁</button>
+          <button class="admin-btn secondary" onclick="setSeason('winter')" style="flex:1;font-size:16px;" title="겨울">❄️</button>
+        </div>
+      </div>
       <button class="admin-btn primary" onclick="saveSettings()" style="margin-bottom:20px;">💾 설정 저장</button>
 
       <div class="admin-divider"></div>
@@ -928,50 +1100,82 @@ footer{text-align:center;padding:48px 20px;color:var(--muted);font-size:13px;bor
   </div>
 </div>
 
-<!-- 네비 -->
-<nav>
-  <div class="nav-logo" id="nav-logo-btn"><span class="nav-season-dot"></span> 빌레쿨라하우스</div>
-  <div class="nav-links">
-    <a href="#members">가족</a>
-    <a href="#widgets">위젯</a>
-    <a href="#calendar">캘린더</a>
-    <a href="#story">스토리</a>
-    <a href="#map-section">지도</a>
-    <a href="#roulette">룰렛</a>
-    <a href="#mission">미션</a>
-    <a href="#quiz">퀴즈</a>
-    <a href="#recipe">레시피</a>
-    <a href="#cheer">칭찬</a>
-    <a href="#gallery">사진첩</a>
-    <a href="#diary">일기</a>
-  </div>
-  <div class="nav-right">
-    <div class="season-toggle">
-      <button class="s-btn active" onclick="setSeason('spring')" title="봄">🌸</button>
-      <button class="s-btn" onclick="setSeason('summer')" title="여름">🌊</button>
-      <button class="s-btn" onclick="setSeason('autumn')" title="가을">🍁</button>
-      <button class="s-btn" onclick="setSeason('winter')" title="겨울">❄️</button>
-    </div>
+<!-- 히어로 헤더 (전체 너비) -->
+<div class="hero" id="hero-section">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-topbar">
     <button class="admin-badge" id="admin-badge-btn" onclick="openAdmin()">🔧 관리자</button>
     <button class="nav-logout" onclick="logout()">로그아웃</button>
   </div>
-</nav>
-
-<!-- 히어로 -->
-<div class="hero" id="hero-section">
-  <canvas id="hero-canvas"></canvas>
   <div class="hero-inner">
     <div class="hero-season-label" id="hero-season-label">🌸 봄 · Spring</div>
-    <h1 id="hero-h1">빌레쿨라하우스의<br><span id="hero-span">소중한 순간들</span></h1>
-    <p class="hero-sub" id="hero-sub-text">함께하는 모든 날이 행복입니다 ✨</p>
-    <div class="hero-stats">
-      <div class="hero-stat"><div class="hero-stat-num">6</div><div class="hero-stat-label">가족 구성원</div></div>
-      <div class="hero-stat"><div class="hero-stat-num" id="stat-photos">0</div><div class="hero-stat-label">사진</div></div>
-      <div class="hero-stat"><div class="hero-stat-num" id="stat-diaries">0</div><div class="hero-stat-label">일기</div></div>
-      <div class="hero-stat"><div class="hero-stat-num" id="stat-buckets">0</div><div class="hero-stat-label">버킷리스트</div></div>
-    </div>
+    <div class="hero-line hero-title-line" id="hero-h1">빌레쿨라하우스의</div>
+    <div class="hero-line hero-span-line" id="hero-span">소중한 순간들</div>
+    <div class="hero-line hero-sub" id="hero-sub-text">함께하는 모든 날이 행복입니다 ✨</div>
   </div>
 </div>
+
+<div id="app-layout">
+
+<!-- 왼쪽 사이드바 -->
+<div id="left-sidebar">
+  <div class="sidebar-logo">🏠</div>
+  <div class="sidebar-divider"></div>
+  <button class="sidebar-item active" onclick="showPage('home')" data-page="home">
+    <span class="sidebar-item-icon">🌟</span>
+    <span class="sidebar-item-label">홈</span>
+  </button>
+  <button class="sidebar-item" onclick="showPage('members')" data-page="members">
+    <span class="sidebar-item-icon">👨‍👩‍👧‍👦</span>
+    <span class="sidebar-item-label">가족 소개</span>
+  </button>
+  <button class="sidebar-item" onclick="showPage('calendar')" data-page="calendar">
+    <span class="sidebar-item-icon">📅</span>
+    <span class="sidebar-item-label">가족 캘린더</span>
+  </button>
+  <button class="sidebar-item" onclick="showPage('story')" data-page="story">
+    <span class="sidebar-item-icon">📖</span>
+    <span class="sidebar-item-label">가족 스토리</span>
+  </button>
+  <button class="sidebar-item" onclick="showPage('map-section')" data-page="map-section">
+    <span class="sidebar-item-icon">🗺️</span>
+    <span class="sidebar-item-label">추억 지도</span>
+  </button>
+  <button class="sidebar-item" onclick="showPage('roulette')" data-page="roulette">
+    <span class="sidebar-item-icon">🎰</span>
+    <span class="sidebar-item-label">가족 룰렛</span>
+  </button>
+  <button class="sidebar-item" onclick="showPage('mission')" data-page="mission">
+    <span class="sidebar-item-icon">🎯</span>
+    <span class="sidebar-item-label">오늘의 미션</span>
+  </button>
+  <button class="sidebar-item" onclick="showPage('quiz')" data-page="quiz">
+    <span class="sidebar-item-icon">🎮</span>
+    <span class="sidebar-item-label">가족 퀴즈</span>
+  </button>
+  <button class="sidebar-item" onclick="showPage('recipe')" data-page="recipe">
+    <span class="sidebar-item-icon">🍳</span>
+    <span class="sidebar-item-label">레시피 북</span>
+  </button>
+  <button class="sidebar-item" onclick="showPage('cheer')" data-page="cheer">
+    <span class="sidebar-item-icon">💌</span>
+    <span class="sidebar-item-label">칭찬 릴레이</span>
+  </button>
+  <button class="sidebar-item" onclick="showPage('gallery')" data-page="gallery">
+    <span class="sidebar-item-icon">📸</span>
+    <span class="sidebar-item-label">사진첩</span>
+  </button>
+  <button class="sidebar-item" onclick="showPage('diary')" data-page="diary">
+    <span class="sidebar-item-icon">📓</span>
+    <span class="sidebar-item-label">일상 기록</span>
+  </button>
+</div>
+
+<!-- 메인 콘텐츠 -->
+<div id="main-content">
+
+<!-- 홈 페이지 (위젯) -->
+<div id="home-page" class="page-section active">
 
 <!-- 위젯 -->
 <div class="widgets" id="widgets">
@@ -1016,15 +1220,19 @@ footer{text-align:center;padding:48px 20px;color:var(--muted);font-size:13px;bor
     <button class="poll-new-btn" onclick="openPollModal()">+ 새 투표 만들기</button>
   </div>
 </div>
+</div><!-- /home-page -->
 
 <!-- 가족 소개 -->
+<div id="page-members" class="page-section">
 <section id="members">
   <div class="section-title">가족 소개</div>
   <div class="divider"></div>
   <p class="section-sub">이름을 눌러 개인 페이지를 확인해보세요 👆</p>
   <div class="members-grid" id="members-grid"></div>
 </section>
+</div>
 
+<div id="page-calendar" class="page-section">
 <!-- 캘린더 -->
 <section id="calendar">
   <div class="section-title">📅 가족 캘린더</div>
@@ -1105,7 +1313,9 @@ footer{text-align:center;padding:48px 20px;color:var(--muted);font-size:13px;bor
     </div>
   </div>
 </section>
+</div><!-- /page-calendar -->
 
+<div id="page-story" class="page-section">
 <!-- 가족 스토리 타임라인 -->
 <section id="story">
   <div class="section-title">📖 가족 스토리</div>
@@ -1125,7 +1335,9 @@ footer{text-align:center;padding:48px 20px;color:var(--muted);font-size:13px;bor
     <button class="tl-add-btn" onclick="addStory()">스토리 추가하기</button>
   </div>
 </section>
+</div><!-- /page-story -->
 
+<div id="page-map-section" class="page-section">
 <!-- 추억 지도 -->
 <section id="map-section">
   <div class="section-title">🗺️ 추억 지도</div>
@@ -1149,7 +1361,9 @@ footer{text-align:center;padding:48px 20px;color:var(--muted);font-size:13px;bor
     <button class="map-add-btn" onclick="addMapPinManual()">📌 핀 추가</button>
   </div>
 </section>
+</div><!-- /page-map-section -->
 
+<div id="page-roulette" class="page-section">
 <!-- 🎰 가족 룰렛 -->
 <section id="roulette">
   <div class="section-title">🎰 가족 룰렛</div>
@@ -1175,7 +1389,9 @@ footer{text-align:center;padding:48px 20px;color:var(--muted);font-size:13px;bor
     </div>
   </div>
 </section>
+</div><!-- /page-roulette -->
 
+<div id="page-mission" class="page-section">
 <!-- 🎯 오늘의 가족 미션 -->
 <section id="mission">
   <div class="section-title">🎯 오늘의 가족 미션</div>
@@ -1189,7 +1405,9 @@ footer{text-align:center;padding:48px 20px;color:var(--muted);font-size:13px;bor
     <button class="mission-refresh-btn" onclick="refreshMissions()">🔀 미션 새로고침</button>
   </div>
 </section>
+</div><!-- /page-mission -->
 
+<div id="page-quiz" class="page-section">
 <!-- 🎮 가족 퀴즈 -->
 <section id="quiz">
   <div class="section-title">🎮 가족 퀴즈</div>
@@ -1207,7 +1425,9 @@ footer{text-align:center;padding:48px 20px;color:var(--muted);font-size:13px;bor
     </div>
   </div>
 </section>
+</div><!-- /page-quiz -->
 
+<div id="page-recipe" class="page-section">
 <!-- 🍳 가족 레시피 북 -->
 <section id="recipe">
   <div class="section-title">🍳 가족 레시피 북</div>
@@ -1238,7 +1458,9 @@ footer{text-align:center;padding:48px 20px;color:var(--muted);font-size:13px;bor
     <button class="recipe-submit" onclick="addRecipe()">레시피 추가하기 🍽️</button>
   </div>
 </section>
+</div><!-- /page-recipe -->
 
+<div id="page-cheer" class="page-section">
 <!-- 💌 가족 칭찬 릴레이 -->
 <section id="cheer">
   <div class="section-title">💌 칭찬 릴레이</div>
@@ -1271,6 +1493,7 @@ footer{text-align:center;padding:48px 20px;color:var(--muted);font-size:13px;bor
     </div>
   </div>
 </section>
+</div><!-- /page-cheer -->
 
 <!-- 레시피 상세 모달 -->
 <div class="recipe-modal" id="recipe-modal" onclick="closeRecipeModal()">
@@ -1288,6 +1511,7 @@ footer{text-align:center;padding:48px 20px;color:var(--muted);font-size:13px;bor
 <!-- 칭찬 토스트 -->
 <div class="cheer-toast" id="cheer-toast"></div>
 
+<div id="page-gallery" class="page-section">
 <!-- 사진첩 -->
 <section id="gallery">
   <div class="section-title">📸 사진첩</div>
@@ -1296,6 +1520,7 @@ footer{text-align:center;padding:48px 20px;color:var(--muted);font-size:13px;bor
   <div class="gallery-grid" id="gallery-grid"></div>
   <input type="file" id="photo-upload" accept="image/*" multiple/>
 </section>
+</div><!-- /page-gallery -->
 
 <!-- 라이트박스 -->
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
@@ -1304,6 +1529,7 @@ footer{text-align:center;padding:48px 20px;color:var(--muted);font-size:13px;bor
   <div class="lightbox-caption" id="lightbox-caption"></div>
 </div>
 
+<div id="page-diary" class="page-section">
 <!-- 일기 -->
 <section id="diary">
   <div class="section-title">일상 기록</div>
@@ -1319,6 +1545,7 @@ footer{text-align:center;padding:48px 20px;color:var(--muted);font-size:13px;bor
   </div>
   <div class="diary-list" id="main-diary-list"></div>
 </section>
+</div><!-- /page-diary -->
 
 <footer>
   <div class="footer-season" id="footer-season">🌸</div>
@@ -1326,7 +1553,30 @@ footer{text-align:center;padding:48px 20px;color:var(--muted);font-size:13px;bor
   <div style="margin-top:8px;">© 2025 빌레쿨라하우스. All rights reserved.</div>
 </footer>
 
+</div><!-- /main-content -->
+</div><!-- /app-layout -->
+
 <script>
+// ── 사이드바 페이지 전환 ──
+function showPage(pageId) {
+  // 모든 page-section 숨기기
+  document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
+  // 사이드바 active 상태 업데이트
+  document.querySelectorAll('.sidebar-item').forEach(btn => btn.classList.remove('active'));
+
+  if (pageId === 'home') {
+    document.getElementById('home-page').classList.add('active');
+  } else {
+    const page = document.getElementById('page-' + pageId);
+    if (page) page.classList.add('active');
+  }
+
+  const activeBtn = document.querySelector(`.sidebar-item[data-page="${pageId}"]`);
+  if (activeBtn) activeBtn.classList.add('active');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 // ── 데이터 ──
 const PASSWORDS = ["1372-1","1372-2","1372-3","1372-4","1372-5","1372-6"];
 const ADMIN_PW  = "admin1372";
@@ -1462,14 +1712,18 @@ function init(){
   const d=getS();
   if(d.season) setSeason(d.season);
   else { setSeason('spring'); }
-  renderGallery(); renderMainDiary(); renderDdays(); renderBuckets(); renderPoll(); updateStats(); renderMembersGrid(); renderCalendar(); renderStory(); renderRecipes(); renderCheerBoards(); initQuiz(); initRoulette(); renderMissions();
-  // 히어로 텍스트 복원
-  if(d.heroTitle) document.getElementById('hero-h1').innerHTML = d.heroTitle+'<br><span id="hero-span">'+( d.heroSpan||'소중한 순간들')+'</span>';
-  if(d.heroSub) document.getElementById('hero-sub-text').textContent=d.heroSub;
+  // 히어로 스타일 먼저 복원 (렌더 오류와 무관하게 항상 적용)
+  try{ applyHeroStyles(d); }catch(e){ console.error('applyHeroStyles 오류:',e); }
+  // 각 렌더를 독립 실행 — 하나가 실패해도 나머지는 계속
+  [renderGallery,renderMainDiary,renderDdays,renderBuckets,renderPoll,updateStats,
+   renderMembersGrid,renderCalendar,renderStory,renderRecipes,renderCheerBoards,
+   initQuiz,initRoulette,renderMissions].forEach(fn=>{
+    try{ fn(); }catch(e){ console.error(fn.name+' 오류:',e); }
+  });
   if(d.siteName){
-    document.querySelector('.nav-logo').innerHTML='<span class="nav-season-dot"></span> '+d.siteName;
+    const logo=document.querySelector('.nav-logo'); if(logo) logo.innerHTML='<span class="nav-season-dot"></span> '+d.siteName;
   }
-  if(d.siteSlogan) document.getElementById('footer-slogan').textContent=d.siteSlogan;
+  if(d.siteSlogan){ const fs=document.getElementById('footer-slogan'); if(fs) fs.textContent=d.siteSlogan; }
 }
 
 // ── 날씨 ──
@@ -1731,9 +1985,10 @@ function deleteMainDiary(i){if(!confirm("삭제?"))return;const d=getS();d.mainD
 // ── 통계 ──
 function updateStats(){
   const d=getS();
-  document.getElementById('stat-photos').textContent=(d.mainPhotos||[]).length;
-  document.getElementById('stat-diaries').textContent=(d.mainDiaries||[]).length;
-  document.getElementById('stat-buckets').textContent=(d.buckets||[]).length;
+  const setTxt=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+  setTxt('stat-photos',(d.mainPhotos||[]).length);
+  setTxt('stat-diaries',(d.mainDiaries||[]).length);
+  setTxt('stat-buckets',(d.buckets||[]).length);
 }
 
 // ── 프로필 모달 ──
@@ -1882,10 +2137,35 @@ function cancelMemberEdit(){
 // 콘텐츠 관리
 function refreshAdminContent(){
   const d=getS();
-  // 히어로
-  document.getElementById('ac-hero-title').value=d.heroTitle||'빌레쿨라하우스의';
-  document.getElementById('ac-hero-span').value=d.heroSpan||'소중한 순간들';
-  document.getElementById('ac-hero-sub').value=d.heroSub||'함께하는 모든 날이 행복입니다 ✨';
+  // 히어로 — 요소별
+  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v;};
+  set('ac-hero-title', d.heroTitle||'빌레쿨라하우스의');
+  set('ac-hero-span',  d.heroSpan ||'소중한 순간들');
+  set('ac-hero-sub',   d.heroSub  ||'함께하는 모든 날이 행복입니다 ✨');
+  // 메인 제목
+  set('ac-title-font', d.heroTitleFont||"'Noto Serif KR',serif");
+  set('ac-title-size', d.heroTitleSize||'');
+  set('ac-title-color',d.heroTitleColor||'#ffffff');
+  set('ac-title-x',    d.heroTitleX||0);
+  set('ac-title-y',    d.heroTitleY||0);
+  // 강조 텍스트
+  set('ac-span-font',  d.heroSpanFont||"'Noto Serif KR',serif");
+  set('ac-span-size',  d.heroSpanSize||'');
+  set('ac-span-color1',d.heroSpanColor1||'#ff80cc');
+  set('ac-span-color2',d.heroSpanColor2||'#80b3ff');
+  set('ac-span-x',     d.heroSpanX||0);
+  set('ac-span-y',     d.heroSpanY||0);
+  // 부제목
+  set('ac-sub-font',   d.heroSubFont||"'Noto Sans KR',sans-serif");
+  set('ac-sub-size',   d.heroSubSize||'');
+  set('ac-sub-color',  d.heroSubColor||'#cccccc');
+  set('ac-sub-x',      d.heroSubX||0);
+  set('ac-sub-y',      d.heroSubY||0);
+  // 공통
+  const h=d.heroHeight||80;
+  set('ac-hero-height', h);
+  document.getElementById('ac-hero-height-val').textContent=h+'px';
+  setHeroAlign(d.heroAlign||'center', true);
   // 일기
   const diaries=d.mainDiaries||[];
   document.getElementById('ac-diary-list').innerHTML=diaries.length===0?'<p style="color:#aaa;font-size:13px;">일기가 없어요</p>':
@@ -1909,14 +2189,123 @@ function refreshAdminContent(){
 }
 function saveHeroContent(){
   const d=getS();
-  d.heroTitle=document.getElementById('ac-hero-title').value.trim()||'빌레쿨라하우스의';
-  d.heroSpan=document.getElementById('ac-hero-span').value.trim()||'소중한 순간들';
-  d.heroSub=document.getElementById('ac-hero-sub').value.trim()||'함께하는 모든 날이 행복입니다 ✨';
+  const val=id=>{const el=document.getElementById(id);return el?el.value:'';};
+  const num=id=>parseInt(val(id))||0;
+  // 텍스트
+  d.heroTitle = val('ac-hero-title').trim()||'빌레쿨라하우스의';
+  d.heroSpan  = val('ac-hero-span').trim()||'소중한 순간들';
+  d.heroSub   = val('ac-hero-sub').trim()||'함께하는 모든 날이 행복입니다 ✨';
+  // 메인 제목
+  d.heroTitleFont  = val('ac-title-font');
+  d.heroTitleSize  = val('ac-title-size');
+  d.heroTitleColor = val('ac-title-color');
+  d.heroTitleX     = num('ac-title-x');
+  d.heroTitleY     = num('ac-title-y');
+  // 강조 텍스트
+  d.heroSpanFont   = val('ac-span-font');
+  d.heroSpanSize   = val('ac-span-size');
+  d.heroSpanColor1 = val('ac-span-color1');
+  d.heroSpanColor2 = val('ac-span-color2');
+  d.heroSpanX      = num('ac-span-x');
+  d.heroSpanY      = num('ac-span-y');
+  // 부제목
+  d.heroSubFont    = val('ac-sub-font');
+  d.heroSubSize    = val('ac-sub-size');
+  d.heroSubColor   = val('ac-sub-color');
+  d.heroSubX       = num('ac-sub-x');
+  d.heroSubY       = num('ac-sub-y');
+  // 공통
+  d.heroHeight = parseInt(val('ac-hero-height'))||80;
+  d.heroAlign  = window._heroAlign||'center';
   setS(d);
-  document.getElementById('hero-h1').innerHTML=d.heroTitle+'<br><span id="hero-span">'+d.heroSpan+'</span>';
-  document.getElementById('hero-sub-text').textContent=d.heroSub;
+  applyHeroStyles(d);
   addLog('히어로 섹션 수정');
   alert('히어로 섹션이 저장되었습니다! ✅');
+}
+function resetHero(){
+  if(!confirm('히어로 설정을 기본값으로 되돌릴까요?'))return;
+  const d=getS();
+  ['heroTitleFont','heroTitleSize','heroTitleColor','heroTitleX','heroTitleY',
+   'heroSpanFont','heroSpanSize','heroSpanColor1','heroSpanColor2','heroSpanX','heroSpanY',
+   'heroSubFont','heroSubSize','heroSubColor','heroSubX','heroSubY',
+   'heroHeight','heroAlign'].forEach(k=>delete d[k]);
+  setS(d);
+  applyHeroStyles(d);
+  refreshAdminContent();
+  addLog('히어로 기본값 초기화');
+}
+function setHeroAlign(a, silent){
+  window._heroAlign = a;
+  ['left','center','right'].forEach(x=>{
+    const btn=document.getElementById('ac-align-'+x);
+    if(btn){ btn.classList.toggle('primary', x===a); btn.classList.toggle('secondary', x!==a); }
+  });
+  if(!silent){
+    const d=getS(); d.heroAlign=a; setS(d);
+    applyHeroStyles(d);
+  }
+}
+function applyHeroStyles(d){
+  const titleEl = document.getElementById('hero-h1');
+  const spanEl  = document.getElementById('hero-span');
+  const subEl   = document.getElementById('hero-sub-text');
+  const hero    = document.getElementById('hero-section');
+  const sidebar = document.getElementById('left-sidebar');
+  const layout  = document.getElementById('app-layout');
+  if(!titleEl) return;
+
+  // 텍스트 내용
+  titleEl.textContent = d.heroTitle||'빌레쿨라하우스의';
+  if(spanEl) spanEl.textContent = d.heroSpan||'소중한 순간들';
+  if(subEl)  subEl.textContent  = d.heroSub ||'함께하는 모든 날이 행복입니다 ✨';
+
+  // 메인 제목 스타일
+  const titleColor = d.heroTitleColor||'#ffffff';
+  titleEl.style.fontFamily = d.heroTitleFont||"'Noto Serif KR',serif";
+  titleEl.style.fontSize   = d.heroTitleSize ? d.heroTitleSize+'px' : '';
+  titleEl.style.setProperty('color', titleColor);
+  titleEl.style.setProperty('-webkit-text-fill-color', titleColor);
+  titleEl.style.transform  = `translate(${d.heroTitleX||0}px, ${d.heroTitleY||0}px)`;
+
+  // 강조 텍스트 (그라디언트)
+  if(spanEl){
+    const c1=d.heroSpanColor1||'#ff80cc', c2=d.heroSpanColor2||'#80b3ff';
+    const mid = blendHex(c1,c2,0.5);
+    spanEl.style.fontFamily = d.heroSpanFont||"'Noto Serif KR',serif";
+    spanEl.style.fontSize   = d.heroSpanSize ? d.heroSpanSize+'px' : '';
+    spanEl.style.setProperty('background', `linear-gradient(90deg,${c1},${mid},${c2})`);
+    spanEl.style.setProperty('-webkit-background-clip', 'text');
+    spanEl.style.setProperty('background-clip', 'text');
+    spanEl.style.setProperty('-webkit-text-fill-color', 'transparent');
+    spanEl.style.transform  = `translate(${d.heroSpanX||0}px, ${d.heroSpanY||0}px)`;
+  }
+
+  // 부제목 스타일
+  if(subEl){
+    const subColor = d.heroSubColor||'#cccccc';
+    subEl.style.fontFamily = d.heroSubFont||"'Noto Sans KR',sans-serif";
+    subEl.style.fontSize   = d.heroSubSize ? d.heroSubSize+'px' : '';
+    subEl.style.setProperty('color', subColor);
+    subEl.style.setProperty('-webkit-text-fill-color', subColor);
+    subEl.style.transform  = `translate(${d.heroSubX||0}px, ${d.heroSubY||0}px)`;
+  }
+
+  // 전체 정렬
+  const align = d.heroAlign||'center';
+  const inner = titleEl.parentElement; // .hero-inner
+  if(inner) inner.style.textAlign = align;
+  if(hero)  hero.style.justifyContent = align==='left' ? 'flex-start' : align==='right' ? 'flex-end' : 'center';
+
+  // 히어로 높이
+  const ht = (d.heroHeight||80)+'px';
+  if(hero)    hero.style.height = ht;
+  if(sidebar) sidebar.style.top = ht;
+  if(layout)  layout.style.minHeight = `calc(100vh - ${ht})`;
+}
+function blendHex(c1,c2,t){
+  const r=v=>parseInt(v.slice(1,3),16),g=v=>parseInt(v.slice(3,5),16),b=v=>parseInt(v.slice(5,7),16);
+  const mix=(a,b)=>Math.round(a+(b-a)*t).toString(16).padStart(2,'0');
+  return '#'+mix(r(c1),r(c2))+mix(g(c1),g(c2))+mix(b(c1),b(c2));
 }
 function resetPoll(){if(!confirm("투표를 초기화할까요?"))return;const d=getS();delete d.poll;setS(d);renderPoll();refreshAdminContent();addLog('투표 초기화');}
 
